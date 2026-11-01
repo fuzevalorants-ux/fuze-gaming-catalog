@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { requireAuthenticatedUser } from "@/features/admin-auth/guards";
 import { persistBannerImage } from "@/features/admin-banner/storage";
@@ -105,6 +105,7 @@ export async function saveBannerSettingsAction(
     return createActionError(`Gagal menyimpan banner storefront: ${error.message}`);
   }
 
+  revalidateTag("storefront-banners");
   revalidatePath("/");
   revalidatePath("/dashboard");
   revalidatePath("/dashboard/banner");

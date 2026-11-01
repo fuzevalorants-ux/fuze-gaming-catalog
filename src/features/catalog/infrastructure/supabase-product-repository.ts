@@ -143,7 +143,7 @@ async function fetchProductByCode(code: string): Promise<Product | null> {
 const getCachedProductList = unstable_cache(
   fetchProductList,
   ["catalog-products"],
-  { revalidate: 60, tags: ["catalog-products"] },
+  { revalidate: 3600, tags: ["catalog-products"] },
 );
 
 class SupabaseProductRepository implements ProductRepository {
@@ -155,7 +155,7 @@ class SupabaseProductRepository implements ProductRepository {
     const getCachedProduct = unstable_cache(
       () => fetchProductById(id),
       [`catalog-product-${id}`],
-      { revalidate: 60, tags: ["catalog-products", `catalog-product-${id}`] },
+      { revalidate: 3600, tags: ["catalog-products", `catalog-product-${id}`] },
     );
 
     return getCachedProduct();
@@ -165,7 +165,7 @@ class SupabaseProductRepository implements ProductRepository {
     const getCachedProduct = unstable_cache(
       () => fetchProductByCode(code),
       [`catalog-product-code-${code}`],
-      { revalidate: 60, tags: ["catalog-products", `catalog-product-code-${code}`] },
+      { revalidate: 3600, tags: ["catalog-products", `catalog-product-code-${code}`] },
     );
 
     return getCachedProduct();

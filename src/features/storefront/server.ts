@@ -116,5 +116,5 @@ async function fetchStorefrontBanners(): Promise<StorefrontBanner[]> {
 export const listStorefrontBanners = unstable_cache(
   fetchStorefrontBanners,
   ["storefront-banners"],
-  { revalidate: 120, tags: ["storefront-banners"] },
+  { revalidate: 3600, tags: ["storefront-banners"] },
 );

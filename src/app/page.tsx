@@ -3,8 +3,8 @@ import StorefrontPage from "@/features/storefront/components/storefront-page";
 import { listStorefrontBanners } from "@/features/storefront/server";
 import TrackVisit from "@/features/analytics/components/track-visit";
 
-// ISR: render once per minute, matching the 60s unstable_cache on catalog data.
-export const revalidate = 60;
+// ISR: hourly safety net; admin saves and sheet-sync invalidate on demand. 60s here cost ~$25/month in ISR writes.
+export const revalidate = 3600;
 
 export default async function HomePage() {
   const products = await listCatalogProducts();

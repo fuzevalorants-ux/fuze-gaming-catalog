@@ -46,6 +46,10 @@ function revalidateCatalogAdminPaths() {
   revalidatePath("/dashboard/analytics");
   revalidatePath("/dashboard/catalog");
   revalidateTag("dashboard-stats");
+  // Storefront caches for an hour, so catalog edits must invalidate it explicitly.
+  revalidateTag("catalog-products");
+  revalidatePath("/");
+  revalidatePath("/jual-beli-akun/[code]", "page");
 }
 
 async function findCatalogByCode(code: string) {

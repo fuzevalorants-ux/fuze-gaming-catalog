@@ -4,8 +4,8 @@ import { getCatalogProductByCode } from "@/features/catalog/application/get-prod
 import ProductDetailPage from "@/features/storefront/components/product-detail-page";
 import TrackVisit from "@/features/analytics/components/track-visit";
 
-// ISR: render once per minute, matching the 60s unstable_cache on catalog data.
-export const revalidate = 60;
+// ISR: hourly safety net; admin saves and sheet-sync invalidate on demand. 60s here cost ~$25/month in ISR writes.
+export const revalidate = 3600;
 
 // Empty list = no build-time pages; each code renders on first hit, then caches.
 export function generateStaticParams() {
