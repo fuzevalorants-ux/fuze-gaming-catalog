@@ -18,6 +18,21 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  // Public images default to max-age=0, so every page view re-requests the logo
+  // (navbar + intro + favicon). One day of browser cache cuts those CDN requests.
+  async headers() {
+    return [
+      {
+        source: "/images/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400, stale-while-revalidate=604800",
+          },
+        ],
+      },
+    ];
+  },
   async rewrites() {
     if (!R2_PUBLIC_URL) return [];
     return [
