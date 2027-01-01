@@ -184,7 +184,7 @@ export default function Footer({ compact = false }: FooterProps) {
 
         <div className="mt-10 border-t border-white/[0.05] pt-5">
           <p className="text-center font-display text-[11px] tracking-[0.24em] text-muted-foreground/40">
-            © 2026 Fuzevalo. All rights reserved.
+            © {new Date().getFullYear()} PT Dunia Game Digital. All rights reserved.
           </p>
         </div>
       </div>
